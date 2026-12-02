@@ -53,7 +53,7 @@ header b{font-family:Georgia,serif;color:var(--bordo);font-size:1.05rem}
    ?f=E|S&go=1 → fitxa directament amb la clau, sense càmera
    ?f=E|S      → càmera per escanejar el QR de la paret
    Sense clau: avisa que cal vincular el mòbil (o entrar amb nom i correu al Portal). */
-var VERSIO='v4.3 · 02/12/2026'; /* v4.3 · etiquetes NFC (?o=nfc) i còmput + / − respecte de l'horari previst */
+var VERSIO='v4.4 · 02/12/2026'; /* v4.4 · mòbil recordat: el primer cop s'entra amb nom i correu i el Portal torna aquí amb un codi que vincula el mòbil i fitxa d'una tirada · v4.3 · etiquetes NFC (?o=nfc) i còmput + / − respecte de l'horari previst */
 var PORTAL='https://script.google.com/macros/s/AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K/exec';
 var IDS=['AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K','AKfycbzT51eAh2pUZDiUmSsuvWi6tGPRGjYr9yexkrt5eeXMyD4lAIfJcyT_TXwyEAXj8KW4'];
 var q=new URLSearchParams(location.search),F=(q.get('f')||'E').toUpperCase()==='S'?'S':'E',GO=q.get('go')==='1',VINCLE=q.get('vincle')||'',O=q.get('o')==='nfc'?'nfc':'';
@@ -64,8 +64,8 @@ var T={
   sense:"No s'ha pogut obrir la càmera. Dona permís a la càmera per a aquesta pàgina o fes una foto del QR.",foto:"📷 Fes una foto del QR",reintenta:"Torna-ho a provar",
   llegint:"Llegint la foto…",noLlegit:"No he pogut llegir el QR. Fes la foto més a prop, amb llum i que surti sencer.",engegant:"Obrint la càmera…",entrada:"entrada",sortida:"sortida",
   fitxant:"Fitxant…",okE:"ENTRADA fitxada",okS:"SORTIDA fitxada",bonE:"Que tinguis bon servei{n}!",bonS:"Que tinguis bon descans{n}!",no:"No s'ha pogut fitxar",reprova:"Torna-ho a provar",portal:"El meu widget",
-  desfes:"Desfés ({s})",desfet:"Fitxatge desfet",nouTit:"Aquest mòbil encara no està vinculat",nouTxt:"Demana a l'encarregat o encarregada el QR per vincular-lo (1 minut). Després, per fitxar només caldrà escanejar el QR de la paret.",
-  nouLogin:"Ara no: entrar amb nom i correu",desv:"Aquest mòbil s'ha desvinculat. Demana a l'encarregat o encarregada un QR nou per vincular-lo.",
+  desfes:"Desfés ({s})",desfet:"Fitxatge desfet",nouTit:"Aquest mòbil encara no està vinculat",nouTxt:"Entra un sol cop amb el teu nom i correu: el mòbil quedarà recordat i després només caldrà apropar-lo a l'etiqueta o escanejar el QR.",vRec:"📱 Mòbil recordat: la propera vegada, sense nom ni correu.",
+  nouLogin:"Entrar amb nom i correu",desv:"Aquest mòbil s'ha desvinculat. Entra amb el teu nom i correu per tornar-lo a vincular.",
   vinculant:"Vinculant el mòbil…",vOk:"Mòbil vinculat{n}!",vTxt:"A partir d'ara, per fitxar només cal escanejar amb la càmera el QR d'ENTRADA o de SORTIDA de la paret. Si et demana la ubicació, prem «Permetre».",vNo:"No s'ha pogut vincular",vXarxa:"No hi ha connexió o el servidor no respon. Comprova la connexió i torna-ho a provar (el QR serveix 15 minuts).",
   cua:"Guardat al mòbil",cuaTxt:"No hi ha connexió. El fitxatge ({h}) s'enviarà sol quan tornis a obrir aquesta pàgina amb connexió.",cuaEnv:"{n} fitxatge(s) guardat(s) enviat(s) ✓",retard:"enviat amb retard",
   cPrev:"Previst {h}",cAbans:"{m} min abans",cTard:"{m} min tard",cMarge:"dins del marge",cMes:"{m} min més tard",cMenys:"{m} min abans d'hora",cAvui:"Avui {t}",cSenseT:"Sense torn previst avui: compta com a temps de més",
@@ -75,8 +75,8 @@ var T={
   sense:"No se ha podido abrir la cámara. Da permiso a la cámara para esta página o haz una foto del QR.",foto:"📷 Haz una foto del QR",reintenta:"Volver a probar",
   llegint:"Leyendo la foto…",noLlegit:"No he podido leer el QR. Haz la foto más cerca, con luz y que salga entero.",engegant:"Abriendo la cámara…",entrada:"entrada",sortida:"salida",
   fitxant:"Fichando…",okE:"ENTRADA fichada",okS:"SALIDA fichada",bonE:"¡Que tengas buen servicio{n}!",bonS:"¡Que tengas buen descanso{n}!",no:"No se ha podido fichar",reprova:"Volver a probar",portal:"Mi widget",
-  desfes:"Deshacer ({s})",desfet:"Fichaje deshecho",nouTit:"Este móvil todavía no está vinculado",nouTxt:"Pide al encargado o encargada el QR para vincularlo (1 minuto). Después, para fichar solo habrá que escanear el QR de la pared.",
-  nouLogin:"Ahora no: entrar con nombre y correo",desv:"Este móvil se ha desvinculado. Pide al encargado o encargada un QR nuevo para vincularlo.",
+  desfes:"Deshacer ({s})",desfet:"Fichaje deshecho",nouTit:"Este móvil todavía no está vinculado",nouTxt:"Entra una sola vez con tu nombre y correo: el móvil quedará recordado y después solo habrá que acercarlo a la etiqueta o escanear el QR.",vRec:"📱 Móvil recordado: la próxima vez, sin nombre ni correo.",
+  nouLogin:"Entrar con nombre y correo",desv:"Este móvil se ha desvinculado. Entra con tu nombre y correo para volver a vincularlo.",
   vinculant:"Vinculando el móvil…",vOk:"¡Móvil vinculado{n}!",vTxt:"A partir de ahora, para fichar solo hay que escanear con la cámara el QR de ENTRADA o de SALIDA de la pared. Si te pide la ubicación, pulsa «Permitir».",vNo:"No se ha podido vincular",vXarxa:"No hay conexión o el servidor no responde. Comprueba la conexión y vuelve a probar (el QR sirve 15 minutos).",
   cua:"Guardado en el móvil",cuaTxt:"No hay conexión. El fichaje ({h}) se enviará solo cuando vuelvas a abrir esta página con conexión.",cuaEnv:"{n} fichaje(s) guardado(s) enviado(s) ✓",retard:"enviado con retraso",
   cPrev:"Previsto {h}",cAbans:"{m} min antes",cTard:"{m} min tarde",cMarge:"dentro del margen",cMes:"{m} min más tarde",cMenys:"{m} min antes de hora",cAvui:"Hoy {t}",cSenseT:"Sin turno previsto hoy: cuenta como tiempo de más",
@@ -112,11 +112,13 @@ function amaga(){['altre','fet','sense','nou'].forEach(function(id){$(id).classN
 function pantalla(){document.body.classList.add('fet');actiu=false;atura();amaga();estat('')}
 
 /* VINCULAR (QR personal de RRHH) */
+var NOU=false;
 function vincular(codi){
   pantalla();estat(T.vinculant);
   post('vincula',{codi:codi,ua:UA}).then(function(o){
     estat('');
     if(o.ok){MOB={t:o.r.t,nom:o.r.nom||''};ls.set('lp_mobil',JSON.stringify(MOB));ls.del('lp_fitx_k');
+      if(GO){NOU=true;return directe(F)} /* v4.4 · ve del Portal (primer cop): vincula i fitxa d'una tirada */
       mostra('✓','var(--ok)',T.vOk.replace('{n}',MOB.nom?', '+MOB.nom:''),'',T.vTxt);geo();}
     else{mostra('⚠️','var(--bordo)',T.vNo,'',o.xarxa?T.vXarxa:String(o.err||''));if(o.xarxa){var b=$('fetTorna');b.style.display='';b.textContent=T.reprova;b.onclick=function(){vincular(codi)}}}
   });
@@ -161,7 +163,7 @@ function legacy(f){
 }
 function noVinculat(f,txt){
   pantalla();$('nouTit').textContent=T.nouTit;$('nouTxt').textContent=txt||T.nouTxt;
-  var a=$('nouLogin');a.textContent=T.nouLogin;a.href=PORTAL+'?f='+f+'&l=1&authuser=0';$('nou').className='caixa on';
+  var a=$('nouLogin');a.textContent=T.nouLogin;a.href=PORTAL+'?f='+f+'&l=1'+(O?'&o=nfc':'')+'&authuser=0';$('nou').className='caixa on';
 }
 function mostra(ico,col,tit,hora,txt){
   document.body.classList.add('fet');amaga();estat('');
@@ -182,6 +184,7 @@ function fet(ok,r,f,pos){
   var txt=ok?(T[tp==='S'?'bonS':'bonE'].replace('{n}',r.nom?', '+r.nom:'')):String(r||'');
   if(ok&&pos&&pos.err)txt+=' · '+T.ubic;else if(ok&&r.estat&&r.estat!=='ok')txt+=' · '+r.estat;
   if(ok&&r.cmp)txt=linComput(r.cmp,tp)+' · '+txt;
+  if(ok&&NOU)txt+=' · '+T.vRec;
   mostra(ok?'✓':'⚠️',col,ok?T['ok'+(tp==='S'||tp==='P'?'S':'E')]:T.no,ok?r.hora:'',txt);
   var b=$('fetTorna');if(!ok){b.style.display='';b.textContent=T.reprova;b.onclick=function(){directe(f)}}
   if(ok&&MOB&&r.ids&&r.ids.length){var dB=$('fetDesfes'),s=10;dB.style.display='';var pinta=function(){dB.textContent=T.desfes.replace('{s}',s)};pinta();clearInterval(desT);
@@ -257,7 +260,7 @@ window.addEventListener('online',function(){buidaCua().then(function(n){if(n)est
 
 /* INICI */
 if(VINCLE){$('tipus').style.display='none';vincular(VINCLE)}
-else if(!MOB&&!K){if(GO)location.replace(PORTAL+'?f='+F+'&l=1&authuser=0');else noVinculat(F)} /* v4.2 · mòbil sense vincular: directe al formulari de nom i correu, sense pantalles de més */
+else if(!MOB&&!K){if(GO)location.replace(PORTAL+'?f='+F+'&l=1'+(O?'&o=nfc':'')+'&authuser=0');else noVinculat(F)} /* v4.2 · mòbil sense vincular: directe al formulari de nom i correu, sense pantalles de més */
 else{
   if(GO)estat(T.fitxant);else{geo();engega()}
   /* primer s'envien els fitxatges guardats sense connexió, i després el d'ara (l'ordre importa) */
