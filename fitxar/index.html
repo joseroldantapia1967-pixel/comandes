@@ -53,10 +53,10 @@ header b{font-family:Georgia,serif;color:var(--bordo);font-size:1.05rem}
    ?f=E|S&go=1 → fitxa directament amb la clau, sense càmera
    ?f=E|S      → càmera per escanejar el QR de la paret
    Sense clau: avisa que cal vincular el mòbil (o entrar amb nom i correu al Portal). */
-var VERSIO='v4.2 · 21/11/2026';
+var VERSIO='v4.3 · 02/12/2026'; /* v4.3 · etiquetes NFC (?o=nfc) i còmput + / − respecte de l'horari previst */
 var PORTAL='https://script.google.com/macros/s/AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K/exec';
 var IDS=['AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K','AKfycbzT51eAh2pUZDiUmSsuvWi6tGPRGjYr9yexkrt5eeXMyD4lAIfJcyT_TXwyEAXj8KW4'];
-var q=new URLSearchParams(location.search),F=(q.get('f')||'E').toUpperCase()==='S'?'S':'E',GO=q.get('go')==='1',VINCLE=q.get('vincle')||'';
+var q=new URLSearchParams(location.search),F=(q.get('f')||'E').toUpperCase()==='S'?'S':'E',GO=q.get('go')==='1',VINCLE=q.get('vincle')||'',O=q.get('o')==='nfc'?'nfc':'';
 var L=(q.get('l')||(navigator.language||'ca')).slice(0,2)==='es'?'es':'ca';
 var T={
  ca:{torna:'Portal',E:'ENTRADA',S:'SORTIDA',Es:'Bon servei',Ss:'Bon descans',apunta:"Apunta al QR d'{t} de la paret",obrint:"QR llegit ✓ Obrint el fitxatge…",
@@ -68,6 +68,7 @@ var T={
   nouLogin:"Ara no: entrar amb nom i correu",desv:"Aquest mòbil s'ha desvinculat. Demana a l'encarregat o encarregada un QR nou per vincular-lo.",
   vinculant:"Vinculant el mòbil…",vOk:"Mòbil vinculat{n}!",vTxt:"A partir d'ara, per fitxar només cal escanejar amb la càmera el QR d'ENTRADA o de SORTIDA de la paret. Si et demana la ubicació, prem «Permetre».",vNo:"No s'ha pogut vincular",vXarxa:"No hi ha connexió o el servidor no respon. Comprova la connexió i torna-ho a provar (el QR serveix 15 minuts).",
   cua:"Guardat al mòbil",cuaTxt:"No hi ha connexió. El fitxatge ({h}) s'enviarà sol quan tornis a obrir aquesta pàgina amb connexió.",cuaEnv:"{n} fitxatge(s) guardat(s) enviat(s) ✓",retard:"enviat amb retard",
+  cPrev:"Previst {h}",cAbans:"{m} min abans",cTard:"{m} min tard",cMarge:"dins del marge",cMes:"{m} min més tard",cMenys:"{m} min abans d'hora",cAvui:"Avui {t}",cSenseT:"Sense torn previst avui: compta com a temps de més",
   ubic:"Sense ubicació: el fitxatge s'ha desat amb un avís. Per activar-la: iPhone › Configuració › Privacitat › Localització › Safari › «Mentre s'usa»; Android › Chrome › ⋮ › Configuració › Configuració del lloc › Ubicació."},
  es:{torna:'Portal',E:'ENTRADA',S:'SALIDA',Es:'Buen servicio',Ss:'Buen descanso',apunta:"Apunta al QR de {t} de la pared",obrint:"QR leído ✓ Abriendo el fichaje…",
   altre:"Este es el QR de {t}.",altreSi:"Sí, fichar la {t}",altreNo:"No, volver a escanear",alie:"Este QR no es el de fichar de La Pau.",
@@ -78,6 +79,7 @@ var T={
   nouLogin:"Ahora no: entrar con nombre y correo",desv:"Este móvil se ha desvinculado. Pide al encargado o encargada un QR nuevo para vincularlo.",
   vinculant:"Vinculando el móvil…",vOk:"¡Móvil vinculado{n}!",vTxt:"A partir de ahora, para fichar solo hay que escanear con la cámara el QR de ENTRADA o de SALIDA de la pared. Si te pide la ubicación, pulsa «Permitir».",vNo:"No se ha podido vincular",vXarxa:"No hay conexión o el servidor no responde. Comprueba la conexión y vuelve a probar (el QR sirve 15 minutos).",
   cua:"Guardado en el móvil",cuaTxt:"No hay conexión. El fichaje ({h}) se enviará solo cuando vuelvas a abrir esta página con conexión.",cuaEnv:"{n} fichaje(s) guardado(s) enviado(s) ✓",retard:"enviado con retraso",
+  cPrev:"Previsto {h}",cAbans:"{m} min antes",cTard:"{m} min tarde",cMarge:"dentro del margen",cMes:"{m} min más tarde",cMenys:"{m} min antes de hora",cAvui:"Hoy {t}",cSenseT:"Sin turno previsto hoy: cuenta como tiempo de más",
   ubic:"Sin ubicación: el fichaje se ha guardado con un aviso. Para activarla: iPhone › Ajustes › Privacidad › Localización › Safari › «Mientras se usa»; Android › Chrome › ⋮ › Configuración › Configuración de sitios › Ubicación."}
 }[L];
 var $=function(id){return document.getElementById(id)};
@@ -125,7 +127,7 @@ function desaCua(c){if(c.length)ls.set('lp_cua',JSON.stringify(c));else ls.del('
 function buidaCua(){
   var c=cua();if(!MOB||!c.length)return Promise.resolve(0);var enviats=0;
   var seg=function(){if(!c.length){desaCua(c);return enviats}var x=c[0];
-    return post('fitxaD',{t:MOB.t,tipus:x.tipus,lat:x.lat,lng:x.lng,acc:x.acc,err:x.err,ua:UA,cua:true,tc:x.tc}).then(function(o){
+    return post('fitxaD',{t:MOB.t,tipus:x.tipus,lat:x.lat,lng:x.lng,acc:x.acc,err:x.err,ua:UA,cua:true,tc:x.tc,o:x.o||''}).then(function(o){
       if(o.xarxa){desaCua(c);return enviats}
       c.shift();if(o.ok)enviats++;return seg()})};
   return seg();
@@ -135,10 +137,10 @@ var desT=null;
 function directe(f){
   pantalla();estat(T.fitxant);var tc=Date.now();
   if(!MOB)return K?legacy(f):noVinculat(f);
-  geo().then(function(pos){GEO=null;var d={t:MOB.t,tipus:f,ua:UA};for(var x in pos)d[x]=pos[x];
+  geo().then(function(pos){GEO=null;var d={t:MOB.t,tipus:f,ua:UA,o:O};for(var x in pos)d[x]=pos[x];
     return post('fitxaD',d).then(function(o){
       if(o.ok)return fet(true,o.r,f,pos);
-      if(o.xarxa){var c=cua();var it={tipus:f,tc:tc};for(var y in pos)it[y]=pos[y];c.push(it);desaCua(c);
+      if(o.xarxa){var c=cua();var it={tipus:f,tc:tc,o:O};for(var y in pos)it[y]=pos[y];c.push(it);desaCua(c);
         return mostra('⏳','var(--or)',T.cua,hhmm(tc),T.cuaTxt.replace('{h}',hhmm(tc)))}
       var e=String(o.err||'');
       if(/MOBIL/.test(e)){ls.del('lp_mobil');MOB=null;return noVinculat(f,T.desv)}
@@ -148,7 +150,7 @@ function directe(f){
 }
 /* v3 · amb la sessió del Portal (mòbils encara no vinculats) */
 function legacy(f){
-  geo().then(function(pos){GEO=null;var d={tipus:f};for(var x in pos)d[x]=pos[x];
+  geo().then(function(pos){GEO=null;var d={tipus:f,o:O};for(var x in pos)d[x]=pos[x];
     return fetch(PORTAL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sid:K,accio:'fitxa',d:d}),redirect:'follow'}).then(function(r){return r.json()});
   }).then(function(o){
     if(o&&o.ok)return fet(true,o.r,f);
@@ -168,10 +170,18 @@ function mostra(ico,col,tit,hora,txt){
   $('fetDesfes').style.display='none';$('fetTorna').style.display='none';
   var p=$('fetPortal');p.textContent=T.portal;p.href=PORTAL+'?w=1&authuser=0';$('fet').className='caixa on';
 }
+function hm(h){h=+h||0;if(h>=24)h-=24;var e=Math.floor(h),m=Math.round((h-e)*60);if(m===60){e++;m=0}return pad(e)+':'+pad(m)}
+function sg(m){m=Math.round(+m||0);var a=Math.abs(m),h=Math.floor(a/60),r=a%60;return (m>0?'+':m<0?'−':'')+(h?h+' h '+pad(r)+' min':r+' min')}
+function linComput(c,tp){if(!c)return '';
+  if(c.estat==='sense torn')return T.cSenseT;
+  var E=tp==='E'||tp==='R',pv=c.previst?T.cPrev.replace('{h}',hm(E?c.previst[0]:c.previst[1])):'',v=E?c.e:c.s,txt;
+  if(!v)txt=T.cMarge;else if(E)txt=(v>0?T.cAbans:T.cTard).replace('{m}',Math.abs(v));else txt=(v>0?T.cMes:T.cMenys).replace('{m}',Math.abs(v));
+  return [pv,txt+(v?' ('+sg(v)+')':''),(!E&&c.estat==='ok')?T.cAvui.replace('{t}',sg(c.min)):''].filter(String).join(' · ')}
 function fet(ok,r,f,pos){
   var tp=ok?r.tipus:f,col=ok?(tp==='S'||tp==='P'?'var(--bad)':'var(--ok)'):'var(--bordo)';
   var txt=ok?(T[tp==='S'?'bonS':'bonE'].replace('{n}',r.nom?', '+r.nom:'')):String(r||'');
   if(ok&&pos&&pos.err)txt+=' · '+T.ubic;else if(ok&&r.estat&&r.estat!=='ok')txt+=' · '+r.estat;
+  if(ok&&r.cmp)txt=linComput(r.cmp,tp)+' · '+txt;
   mostra(ok?'✓':'⚠️',col,ok?T['ok'+(tp==='S'||tp==='P'?'S':'E')]:T.no,ok?r.hora:'',txt);
   var b=$('fetTorna');if(!ok){b.style.display='';b.textContent=T.reprova;b.onclick=function(){directe(f)}}
   if(ok&&MOB&&r.ids&&r.ids.length){var dB=$('fetDesfes'),s=10;dB.style.display='';var pinta=function(){dB.textContent=T.desfes.replace('{s}',s)};pinta();clearInterval(desT);
