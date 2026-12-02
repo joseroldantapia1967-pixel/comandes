@@ -53,7 +53,7 @@ header b{font-family:Georgia,serif;color:var(--bordo);font-size:1.05rem}
    ?f=E|S&go=1 → fitxa directament amb la clau, sense càmera
    ?f=E|S      → càmera per escanejar el QR de la paret
    Sense clau: avisa que cal vincular el mòbil (o entrar amb nom i correu al Portal). */
-var VERSIO='v4.4 · 02/12/2026'; /* v4.4 · mòbil recordat: el primer cop s'entra amb nom i correu i el Portal torna aquí amb un codi que vincula el mòbil i fitxa d'una tirada · v4.3 · etiquetes NFC (?o=nfc) i còmput + / − respecte de l'horari previst */
+var VERSIO='v4.5 · 02/12/2026'; /* v4.5 · NOMÉS NFC: el QR de la paret i l'escàner de la càmera ja no fitxen; cal apropar el mòbil a l'etiqueta NFC (o=nfc) · v4.4 · mòbil recordat: el primer cop s'entra amb nom i correu i el Portal torna aquí amb un codi que vincula el mòbil i fitxa d'una tirada · v4.3 · etiquetes NFC (?o=nfc) i còmput + / − respecte de l'horari previst */
 var PORTAL='https://script.google.com/macros/s/AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K/exec';
 var IDS=['AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K','AKfycbzT51eAh2pUZDiUmSsuvWi6tGPRGjYr9yexkrt5eeXMyD4lAIfJcyT_TXwyEAXj8KW4'];
 var q=new URLSearchParams(location.search),F=(q.get('f')||'E').toUpperCase()==='S'?'S':'E',GO=q.get('go')==='1',VINCLE=q.get('vincle')||'',O=q.get('o')==='nfc'?'nfc':'';
@@ -64,7 +64,7 @@ var T={
   sense:"No s'ha pogut obrir la càmera. Dona permís a la càmera per a aquesta pàgina o fes una foto del QR.",foto:"📷 Fes una foto del QR",reintenta:"Torna-ho a provar",
   llegint:"Llegint la foto…",noLlegit:"No he pogut llegir el QR. Fes la foto més a prop, amb llum i que surti sencer.",engegant:"Obrint la càmera…",entrada:"entrada",sortida:"sortida",
   fitxant:"Fitxant…",okE:"ENTRADA fitxada",okS:"SORTIDA fitxada",bonE:"Que tinguis bon servei{n}!",bonS:"Que tinguis bon descans{n}!",no:"No s'ha pogut fitxar",reprova:"Torna-ho a provar",portal:"El meu widget",
-  desfes:"Desfés ({s})",desfet:"Fitxatge desfet",nouTit:"Aquest mòbil encara no està vinculat",nouTxt:"Entra un sol cop amb el teu nom i correu: el mòbil quedarà recordat i després només caldrà apropar-lo a l'etiqueta o escanejar el QR.",vRec:"📱 Mòbil recordat: la propera vegada, sense nom ni correu.",
+  desfes:"Desfés ({s})",desfet:"Fitxatge desfet",nouTit:"Aquest mòbil encara no està vinculat",nouTxt:"Entra un sol cop amb el teu nom i correu: el mòbil quedarà recordat i després només caldrà apropar-lo a l'etiqueta o escanejar el QR.",vRec:"📱 Mòbil recordat: la propera vegada, sense nom ni correu.",nfTit:"Ara es fitxa amb l'etiqueta NFC",nfTxt:"Apropa el mòbil a l'etiqueta NFC d'ENTRADA o de SORTIDA de la paret (el cercle «NFC» del cartell). El QR ja no serveix per fitxar. Si el mòbil no té NFC, avisa l'encarregat o encarregada.",
   nouLogin:"Entrar amb nom i correu",desv:"Aquest mòbil s'ha desvinculat. Entra amb el teu nom i correu per tornar-lo a vincular.",
   vinculant:"Vinculant el mòbil…",vOk:"Mòbil vinculat{n}!",vTxt:"A partir d'ara, per fitxar només cal escanejar amb la càmera el QR d'ENTRADA o de SORTIDA de la paret. Si et demana la ubicació, prem «Permetre».",vNo:"No s'ha pogut vincular",vXarxa:"No hi ha connexió o el servidor no respon. Comprova la connexió i torna-ho a provar (el QR serveix 15 minuts).",
   cua:"Guardat al mòbil",cuaTxt:"No hi ha connexió. El fitxatge ({h}) s'enviarà sol quan tornis a obrir aquesta pàgina amb connexió.",cuaEnv:"{n} fitxatge(s) guardat(s) enviat(s) ✓",retard:"enviat amb retard",
@@ -75,7 +75,7 @@ var T={
   sense:"No se ha podido abrir la cámara. Da permiso a la cámara para esta página o haz una foto del QR.",foto:"📷 Haz una foto del QR",reintenta:"Volver a probar",
   llegint:"Leyendo la foto…",noLlegit:"No he podido leer el QR. Haz la foto más cerca, con luz y que salga entero.",engegant:"Abriendo la cámara…",entrada:"entrada",sortida:"salida",
   fitxant:"Fichando…",okE:"ENTRADA fichada",okS:"SALIDA fichada",bonE:"¡Que tengas buen servicio{n}!",bonS:"¡Que tengas buen descanso{n}!",no:"No se ha podido fichar",reprova:"Volver a probar",portal:"Mi widget",
-  desfes:"Deshacer ({s})",desfet:"Fichaje deshecho",nouTit:"Este móvil todavía no está vinculado",nouTxt:"Entra una sola vez con tu nombre y correo: el móvil quedará recordado y después solo habrá que acercarlo a la etiqueta o escanear el QR.",vRec:"📱 Móvil recordado: la próxima vez, sin nombre ni correo.",
+  desfes:"Deshacer ({s})",desfet:"Fichaje deshecho",nouTit:"Este móvil todavía no está vinculado",nouTxt:"Entra una sola vez con tu nombre y correo: el móvil quedará recordado y después solo habrá que acercarlo a la etiqueta o escanear el QR.",vRec:"📱 Móvil recordado: la próxima vez, sin nombre ni correo.",nfTit:"Ahora se ficha con la etiqueta NFC",nfTxt:"Acerca el móvil a la etiqueta NFC de ENTRADA o de SALIDA de la pared (el círculo «NFC» del cartel). El QR ya no sirve para fichar. Si el móvil no tiene NFC, avisa al encargado o encargada.",
   nouLogin:"Entrar con nombre y correo",desv:"Este móvil se ha desvinculado. Entra con tu nombre y correo para volver a vincularlo.",
   vinculant:"Vinculando el móvil…",vOk:"¡Móvil vinculado{n}!",vTxt:"A partir de ahora, para fichar solo hay que escanear con la cámara el QR de ENTRADA o de SALIDA de la pared. Si te pide la ubicación, pulsa «Permitir».",vNo:"No se ha podido vincular",vXarxa:"No hay conexión o el servidor no responde. Comprueba la conexión y vuelve a probar (el QR sirve 15 minutos).",
   cua:"Guardado en el móvil",cuaTxt:"No hay conexión. El fichaje ({h}) se enviará solo cuando vuelvas a abrir esta página con conexión.",cuaEnv:"{n} fichaje(s) guardado(s) enviado(s) ✓",retard:"enviado con retraso",
@@ -112,7 +112,7 @@ function amaga(){['altre','fet','sense','nou'].forEach(function(id){$(id).classN
 function pantalla(){document.body.classList.add('fet');actiu=false;atura();amaga();estat('')}
 
 /* VINCULAR (QR personal de RRHH) */
-var NOU=false;
+var NOU=false,NOMES_NFC=true; /* v4.5 · posa-ho a false per tornar a permetre el QR */
 function vincular(codi){
   pantalla();estat(T.vinculant);
   post('vincula',{codi:codi,ua:UA}).then(function(o){
@@ -260,6 +260,7 @@ window.addEventListener('online',function(){buidaCua().then(function(n){if(n)est
 
 /* INICI */
 if(VINCLE){$('tipus').style.display='none';vincular(VINCLE)}
+else if(NOMES_NFC&&!O){if(MOB||K)buidaCua();mostra('📲','var(--bordo)',T.nfTit,'',T.nfTxt)} /* v4.5 · QR o pàgina oberta a mà: no fitxa */
 else if(!MOB&&!K){if(GO)location.replace(PORTAL+'?f='+F+'&l=1'+(O?'&o=nfc':'')+'&authuser=0');else noVinculat(F)} /* v4.2 · mòbil sense vincular: directe al formulari de nom i correu, sense pantalles de més */
 else{
   if(GO)estat(T.fitxant);else{geo();engega()}
