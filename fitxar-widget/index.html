@@ -2,12 +2,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FITXAR LA PAU</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FITXAR LA PAU">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#7B1C1C"><meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icona-lapau-192.png">
-<link rel="icon" href="icona-lapau-192.png">
-<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FDF6EC;font-family:system-ui,sans-serif;color:#7B1C1C;text-align:center}img{width:140px;border-radius:28px}a{display:block;margin-top:20px;background:#7B1C1C;color:#fff;padding:16px 28px;border-radius:14px;font-weight:700;text-decoration:none;font-size:1.1rem}</style></head>
-<body><img src="icona-lapau-192.png" alt="La Pau"><h1>FITXAR LA PAU</h1><a id="b" href="https://script.google.com/macros/s/AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K/exec">Obrir el portal</a><p style="max-width:300px;font-size:.95rem">Per fitxar, acosta el mòbil a l'etiqueta NFC (entrada i sortida).</p>
-<script>setTimeout(function(){location.replace("https://script.google.com/macros/s/AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K/exec")},400)</script></body></html>
+<meta name="apple-mobile-web-app-title" content="FITXAR LA PAU"><meta name="theme-color" content="#7B1C1C"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona-lapau-192.png"><link rel="icon" href="icona-lapau-192.png">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FDF6EC;font-family:system-ui,sans-serif;color:#7B1C1C;text-align:center;padding:16px;box-sizing:border-box}img{width:120px;border-radius:26px}h1{margin:10px 0}.b{display:block;margin:14px auto 0;background:#7B1C1C;color:#fff;border:0;padding:18px 26px;border-radius:14px;font-weight:700;text-decoration:none;font-size:1.15rem;min-width:260px}.b.s{background:#fff;color:#7B1C1C;border:2px solid #7B1C1C}.c{display:none;background:#fff;border:1px solid #E6D9C3;border-radius:14px;padding:14px;margin-top:14px;max-width:340px;color:#222;text-align:left;line-height:1.5}.c.on{display:block}.nfc{margin-top:16px;color:#2B1B16;max-width:320px}</style></head><body>
+<img src="icona-lapau-192.png" alt="La Pau"><h1>FITXAR LA PAU</h1>
+<button class="b" id="inst" style="display:none">📲 Instal·la la icona</button>
+<div class="c" id="ios"><b>iPhone:</b><br>1. Toca <b>Compartir</b> ⬆️ (a baix de Safari)<br>2. Toca <b>Afegeix a la pantalla d'inici</b><br>3. Toca <b>Afegeix</b><br><small>Si no veus el botó, obre aquest enllaç amb <b>Safari</b>.</small></div>
+<div class="c" id="and"><b>Android:</b><br>Toca el menú <b>⋮</b> de Chrome › <b>Instal·la l'aplicació</b> (o <b>Afegeix a la pantalla d'inici</b>).<br><small>Si no veus l'opció, obre aquest enllaç amb <b>Chrome</b>.</small></div>
+<a class="b s" href="https://script.google.com/macros/s/AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K/exec">Obrir el portal ara</a>
+<p class="nfc">📲 Per fitxar, acosta el mòbil a l'etiqueta NFC (entrada i sortida).</p>
+<script>
+var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(sa){location.replace("https://script.google.com/macros/s/AKfycbzBKAgzEM8BurnHzkv_t-RzGac5skuGW8HDFHYyFZ4Ki8mJ4iUr0fZLY5Jnu-64KT4K/exec")}
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),dp=null;
+if(ios)document.getElementById('ios').className='c on';
+else if(/Android/.test(ua))document.getElementById('and').className='c on';
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('inst');b.style.display='block';document.getElementById('and').className='c';b.onclick=function(){dp.prompt()}});
+addEventListener('appinstalled',function(){document.getElementById('inst').style.display='none'});
+</script></body></html>
